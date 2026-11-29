@@ -1,2 +1,4 @@
    node_modules/
    .env
+api/dist/
+api/tsconfig.build.tsbuildinfo

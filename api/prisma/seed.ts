@@ -1,8 +1,20 @@
 import { PrismaClient } from '@prisma/client';
+import * as bcrypt from 'bcrypt';
 
 const prisma = new PrismaClient();
 
 async function main() {
+  // Librarian account for testing protected routes
+  await prisma.user.deleteMany({ where: { email: 'librarian@library.com' } });
+  await prisma.user.create({
+    data: {
+      name: 'Head Librarian',
+      email: 'librarian@library.com',
+      password: await bcrypt.hash('librarian123', 10),
+      role: 'LIBRARIAN',
+    },
+  });
+
   // Clear old data so running this twice doesn't duplicate books
   await prisma.book.deleteMany();
   await prisma.genre.deleteMany();
