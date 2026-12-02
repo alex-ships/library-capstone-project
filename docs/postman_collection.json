@@ -1,6 +1,6 @@
 {
     "info": {
-        "_postman_id": "1a858009-2778-4807-9ecf-7f2f9d3fede0",
+        "_postman_id": "09bcaea8-8036-46ee-8ff4-8e9e2eeb3f34",
         "name": "Library Management API",
         "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
         "description": ""
@@ -232,6 +232,176 @@
                         "value": "Bearer {{token}}"
                     }
                 ]
+            }
+        },
+        {
+            "name": "List Bookings",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/bookings",
+                    "path": [
+                        "bookings"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Create Booking",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/bookings",
+                    "path": [
+                        "bookings"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\"spaceId\":1,\"date\":\"2026-12-10\",\"startTime\":\"2026-12-10T09:00:00Z\",\"endTime\":\"2026-12-10T11:00:00Z\"}"
+                }
+            }
+        },
+        {
+            "name": "List Borrow Requests",
+            "request": {
+                "method": "GET",
+                "url": {
+                    "raw": "http://localhost:3000/borrow-requests",
+                    "path": [
+                        "borrow-requests"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Return Borrow Request",
+            "request": {
+                "method": "PATCH",
+                "url": {
+                    "raw": "http://localhost:3000/borrow-requests/1",
+                    "path": [
+                        "borrow-requests",
+                        "1"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\"status\":\"RETURNED\"}"
+                }
+            }
+        },
+        {
+            "name": "Approve Borrow Request",
+            "request": {
+                "method": "PATCH",
+                "url": {
+                    "raw": "http://localhost:3000/borrow-requests/1",
+                    "path": [
+                        "borrow-requests",
+                        "1"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "header": [
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\"status\":\"APPROVED\"}"
+                }
+            }
+        },
+        {
+            "name": "Create Borrow Request",
+            "request": {
+                "method": "POST",
+                "url": {
+                    "raw": "http://localhost:3000/borrow-requests",
+                    "path": [
+                        "borrow-requests"
+                    ],
+                    "protocol": "http",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3000"
+                },
+                "body": {
+                    "mode": "raw",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    },
+                    "raw": "{\"bookId\":25,\"bookTitle\":\"Dune\",\"bookAuthor\":\"Frank Herbert\",\"dueDate\":\"2026-12-20\"}"
+                }
             }
         }
     ]

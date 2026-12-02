@@ -14,6 +14,16 @@ async function main() {
       role: 'LIBRARIAN',
     },
   });
+    // Study spaces for booking
+  await prisma.booking.deleteMany();
+  await prisma.space.deleteMany();
+  await prisma.space.createMany({
+    data: [
+      { name: 'Room A', seats: 4 },
+      { name: 'Room B', seats: 6 },
+      { name: 'Quiet Corner', seats: 2 },
+    ],
+  });
 
   // Clear old data so running this twice doesn't duplicate books
   await prisma.book.deleteMany();
