@@ -1,14 +1,48 @@
-\## Schema Decisions
+# Library Capstone Project
 
+A library management system for patrons and librarians, built with NestJS, Prisma, PostgreSQL and React.
 
+## Features
+- Catalog with live search and a genre filter
+- Book detail pages
+- Reading list, saved across reloads
+- Registration and login with JWT
+- Borrow request tracking with librarian approval and overdue fines
+- Study space booking with conflict checking
+- Admin routes protected by role
+- Advanced feature: book reviews and ratings (1 to 5 stars, with average)
 
-\*\*Why Book references Genre instead of embedding it:\*\*
+## Tech Stack
+- **Backend:** NestJS, Prisma, PostgreSQL (Neon), JWT, bcrypt
+- **Frontend:** React, Vite, React Router, Axios
+- **Testing:** Jest
 
-Each Book stores a `genreId` that points to a row in the Genre table, instead of copying the genre name into every book. PostgreSQL is a relational database, so relationships are kept in separate tables linked by foreign keys. This means a genre's name is stored in one place. If a genre name changes, we update one row, not every book in that genre. It also avoids copies that could drift apart over time.
+## Live URLs
+- Frontend: https://library-capstone-project.vercel.app
+- Backend API: https://library-capstone-api.onrender.com
 
+## Setup
+### Backend (`api/`)
+```bash
+cd api
+npm install
+cp .env.example .env   # then fill in DATABASE_URL and JWT_SECRET
+npx prisma migrate dev
+npm run start:dev
+```
 
+### Frontend (`client/`)
+```bash
+cd client
+npm install
+echo "VITE_API_URL=http://localhost:3000" > .env
+npm run dev
+```
 
-\*\*Role enum:\*\*
+## Screenshots
 
-The `Role` enum (PATRON, LIBRARIAN) limits a user's role to those two values, so a typo such as "LIBRAIN" can't be saved.
+![Catalog](docs/catalog.png)
 
+![Book detail](docs/book-detail.png)
+
+![Reading list](docs/reading-list.png)
