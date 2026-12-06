@@ -19,6 +19,7 @@ model User {
   password  String
   role      Role     @default(PATRON)
   createdAt DateTime @default(now())
+  reviews Review[]
 }
 
 model Genre {
@@ -38,6 +39,7 @@ model Book {
   genreId         Int
   genre           Genre    @relation(fields: [genreId], references: [id])
   createdAt       DateTime @default(now())
+  reviews Review[]
 }
 
 enum BorrowStatus {
@@ -83,4 +85,17 @@ model Booking {
   endTime   DateTime
   status    BookingStatus @default(CONFIRMED)
   space     Space         @relation(fields: [spaceId], references: [id])
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  bookId    Int
+  userId    Int
+  rating    Int
+  comment   String?
+  createdAt DateTime @default(now())
+  book      Book     @relation(fields: [bookId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([bookId, userId])
 }
